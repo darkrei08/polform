@@ -153,6 +153,14 @@ polform/
 
 ---
 
+## Architecture
+
+![Polform site architecture: content and layouts feed a Hugo Extended build inside GitHub Actions, which uploads the public/ artifact to GitHub Pages; the browser runtime then loads the fingerprinted CSS and JS bundle and fetches index.json for client-side search, while tel:, wa.me and pre-filled mailto links hand the buyer to the plant desk](docs/archify/polform.svg)
+
+Hugo Extended renders three locales of Markdown content through Go templates into a static `public/` folder, which GitHub Actions uploads as a Pages artifact: there is no server application and no database at runtime. The browser runtime is a single vanilla JS file plus fingerprinted CSS, and search runs client-side over the generated `index.json`. Contact stays a set of direct `tel:`, `wa.me` and mailto links, so CAD drawings never leave the buyer's mail client.
+
+---
+
 ## 8. Local Development
 
 To run the site locally:
