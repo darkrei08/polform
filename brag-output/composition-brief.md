@@ -10,7 +10,7 @@ Create a punchy 18-second industrial B2B launch video for Polform S.r.l., tailor
 - Duration: 18.0 seconds
 
 ## Source Material
-- Project root: `/root/git/personale/polform`
+- Project root: `/root/git/personale/tooling/polform`
 - Primary files: `content/_index.md`, `layouts/_default/home.html`, `assets/css/style.css`, `static/img/`
 - Product name: POLFORM S.r.l.
 - Core claim: "Precision Polyurethane Conversion & CNC Contouring since 1999"

@@ -2,8 +2,8 @@
 
 ## Project inputs
 
-- Project: /root/git/personale/polform/video/polform-github-promo
-- Design tokens: /root/git/personale/polform/video/polform-github-promo/frame.md
+- Project: /root/git/personale/tooling/polform/video/polform-github-promo
+- Design tokens: /root/git/personale/tooling/polform/video/polform-github-promo/frame.md
 - RULES_DIR: /root/.agents/skills/hyperframes-animation/rules
 
 ## Assigned storyboard block
