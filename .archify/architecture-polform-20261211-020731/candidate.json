@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Polform Static Site Architecture",
+    "output": ".archify/architecture-polform-20261211-020731/polform.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "provider": "github",
+      "url": "https://github.com/darkrei08/polform.git",
+      "revision": "19874616bba741905db0a88ac17074ba0604aca3"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "buyer",
+      "type": "external",
+      "icon": "person",
+      "label": "B2B Buyer / Engineer",
+      "sublabel": "browser · IT / EN / DE",
+      "sources": [{ "path": "content/preventivo.md", "line": 10, "end_line": 18, "label": "buyer contact paths" }]
+    },
+    {
+      "id": "channels",
+      "type": "external",
+      "icon": "briefcase",
+      "label": "Plant Desk Channels",
+      "sublabel": "tel: · wa.me · mailto:",
+      "sources": [{ "path": "content/preventivo.md", "line": 12, "end_line": 26, "label": "call, WhatsApp, CAD mail" }]
+    },
+    {
+      "id": "pages",
+      "type": "cloud",
+      "icon": "cloud",
+      "label": "GitHub Pages",
+      "sublabel": "static hosting · HTTPS",
+      "tag": "no server runtime",
+      "sources": [{ "path": ".github/workflows/hugo.yml", "line": 55, "end_line": 64, "label": "deploy-pages job" }]
+    },
+    {
+      "id": "client",
+      "type": "frontend",
+      "icon": "frontend",
+      "label": "Browser Runtime",
+      "sublabel": "main.js · theme, search, nav",
+      "sources": [
+        { "path": "layouts/_default/baseof.html", "line": 35, "end_line": 36, "label": "fingerprinted script" },
+        { "path": "assets/js/main.js", "line": 121, "end_line": 125, "label": "search trigger wiring" }
+      ]
+    },
+    {
+      "id": "searchindex",
+      "type": "database",
+      "icon": "database",
+      "label": "index.json",
+      "sublabel": "search index · home output",
+      "sources": [
+        { "path": "layouts/index.json", "line": 1, "end_line": 13, "label": "index template" },
+        { "path": "hugo.toml", "line": 109, "end_line": 110, "label": "home JSON output" }
+      ]
+    },
+    {
+      "id": "build",
+      "type": "backend",
+      "icon": "backend",
+      "label": "Hugo Extended 0.131.0",
+      "sublabel": "GitHub Actions · ubuntu-latest",
+      "tag": "--gc --minify",
+      "sources": [{ "path": ".github/workflows/hugo.yml", "line": 23, "end_line": 49, "label": "build job" }]
+    },
+    {
+      "id": "content",
+      "type": "database",
+      "icon": "database",
+      "label": "Content",
+      "sublabel": "content/ · Markdown, 3 locales",
+      "sources": [
+        { "path": "content/_index.md", "line": 1, "end_line": 4, "label": "homepage front matter" },
+        { "path": "hugo.toml", "line": 14, "end_line": 19, "label": "language set" }
+      ]
+    },
+    {
+      "id": "layouts",
+      "type": "frontend",
+      "icon": "frontend",
+      "label": "Layouts",
+      "sublabel": "layouts/ · Go templates + partials",
+      "sources": [{ "path": "layouts/_default/baseof.html", "line": 47, "end_line": 54, "label": "partial composition" }]
+    },
+    {
+      "id": "assets",
+      "type": "frontend",
+      "icon": "frontend",
+      "label": "Assets",
+      "sublabel": "assets/ · CSS + vanilla JS",
+      "sources": [{ "path": "layouts/_default/baseof.html", "line": 32, "end_line": 36, "label": "minify + fingerprint" }]
+    }
+  ],
+  "connections": [
+    { "id": "buyer-opens-site", "from": "buyer", "to": "pages", "label": "opens site", "variant": "emphasis" },
+    { "id": "pages-serves-bundle", "from": "pages", "to": "client", "label": "HTML + CSS + JS" },
+    { "id": "client-fetches-index", "from": "client", "to": "searchindex", "label": "fetch index.json", "variant": "dashed" },
+    { "id": "build-emits-index", "from": "build", "to": "searchindex", "label": "home JSON output" },
+    { "id": "build-deploys", "from": "build", "to": "pages", "label": "public/ artifact", "variant": "emphasis" },
+    { "id": "content-to-build", "from": "content", "to": "build", "label": "Markdown pages" },
+    { "id": "layouts-to-build", "from": "layouts", "to": "build", "label": "templates" },
+    { "id": "assets-to-build", "from": "assets", "to": "build", "label": "minify + fingerprint" },
+    { "id": "buyer-to-channels", "from": "buyer", "to": "channels", "label": "click-to-call · wa.me · CAD mail", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Build side",
+      "items": [
+        "Hugo Extended compiles content plus layouts into public/",
+        "CSS and JS are minified and fingerprinted with SRI",
+        "The home page also emits index.json and RSS"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Delivery",
+      "items": [
+        "GitHub Actions uploads public/ as a Pages artifact, then deploys it",
+        "GitHub Pages serves files only: no server application, no database",
+        "Search runs in the browser over index.json, fetched on first open",
+        "Analytics providers are disabled in hugo.toml"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Direct bridge",
+      "items": [
+        "tel:, wa.me and pre-filled mailto links replace contact forms",
+        "CAD drawings stay in the buyer's mail client; nothing is uploaded to the site"
+      ]
+    }
+  ]
+}
