@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d63d262c-8060-4c3b-bf4b-7d8ad438608f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/root/.herdr/worktrees/polform/docs-archify-readme/.archify/architecture-polform-20261211-020731/candidate.json",
+  "output": "/root/.herdr/worktrees/polform/docs-archify-readme/.archify/architecture-polform-20261211-020731/polform.html",
+  "specification": {
+    "sha256": "554730456d407fe72fa163bc719eb1b2baf4a67ef8655a3cac14545eeaa908c3",
+    "bytes": 5360
+  },
+  "artifact": {
+    "sha256": "ea34faa7cead72612d75e691593c3ca0ba9256154111752b4c2a5411d0d6a3f3",
+    "bytes": 955793
+  }
+}
